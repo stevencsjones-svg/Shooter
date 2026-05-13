@@ -4,5 +4,8 @@
   "description": "Top-down arena shooter",
   "scripts": {
     "start": "npx serve . --listen 3000"
+  },
+  "dependencies": {
+    "phaser": "^3.60.0"
   }
 }

@@ -18,7 +18,6 @@ export default class Bullet extends Phaser.Physics.Arcade.Image {
   }
 
   preUpdate(time, delta) {
-    super.preUpdate(time, delta);
     this.born += delta;
     if (this.born > BULLET_LIFESPAN) {
       this.setActive(false);

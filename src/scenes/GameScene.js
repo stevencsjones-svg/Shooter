@@ -58,6 +58,8 @@ export default class GameScene extends Phaser.Scene {
   update(time, delta) {
     const pointer = this.input.activePointer;
     this.player.update(time, delta, pointer, this.spawner.getGroup());
+
+
     this.spawner.update(time);
 
     // Enforce arena boundary for player

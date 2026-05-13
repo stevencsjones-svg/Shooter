@@ -11,6 +11,7 @@ const config = {
   width: GAME_WIDTH,
   height: GAME_HEIGHT,
   backgroundColor: '#111111',
+  autoFocus: true,
   physics: {
     default: 'arcade',
     arcade: { gravity: { y: 0 }, debug: false },

@@ -21,7 +21,8 @@ export function generateTextures(scene) {
   eg.fillStyle(COLORS.enemyHead);
   eg.fillCircle(16, 14, 12);
   eg.fillStyle(COLORS.enemyHelmet);
-  eg.fillArc(16, 14, 12, Math.PI, Math.PI * 2);
+  eg.slice(16, 14, 12, Math.PI, Math.PI * 2);
+  eg.fillPath();
   eg.generateTexture('enemy', 32, 40);
   eg.destroy();
 

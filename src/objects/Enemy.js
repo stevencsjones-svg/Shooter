@@ -23,7 +23,6 @@ export default class Enemy extends Phaser.Physics.Arcade.Image {
   }
 
   preUpdate(time, delta) {
-    super.preUpdate(time, delta);
     if (!this.active) return;
 
     const target = this.scene.player;

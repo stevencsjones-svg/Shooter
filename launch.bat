@@ -1,0 +1,13 @@
+@echo off
+echo Freeing port 3000...
+powershell -Command "Get-NetTCPConnection -LocalPort 3000 -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }"
+echo Starting Arena Blitz server...
+start "Arena Blitz Server" cmd /k "npm start"
+echo Waiting for server...
+:wait
+timeout /t 1 /nobreak >nul
+curl -s -o nul http://localhost:3000
+if errorlevel 1 goto wait
+echo Launching Chrome...
+start chrome --new-window "http://localhost:3000"
+powershell -Command "Start-Sleep 1; (New-Object -ComObject Shell.Application).minimizeAll()"
